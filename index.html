@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B0E14"><title>M.D. Music — Independent Android APK</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-y:auto;background:#0B0E14}
+body{font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#13203b 0%,#0B0E14 55%);color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px;touch-action:pan-y}
+.card{max-width:440px;width:100%;background:rgba(15,23,42,.86);border:1px solid rgba(56,189,248,.22);border-radius:24px;padding:28px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.ic{width:76px;height:76px;margin:0 auto 14px;border-radius:20px;background:#070b14;display:grid;place-items:center;border:1px solid rgba(56,189,248,.3)}
+h1{font-size:26px;font-weight:800;background:linear-gradient(135deg,#38bdf8,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:#94a3b8;font-size:13px;margin:8px 0 18px;line-height:1.5}
+.pills{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:22px}
+.pills span{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.25);color:#bae6fd}
+.dl{display:block;width:100%;padding:14px;border-radius:14px;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#070b14;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 10px 26px rgba(56,189,248,.28)}
+.ver{margin-top:10px;font-size:12px;color:#64748b}
+.ft{margin-top:22px;font-size:11px;color:#64748b;display:flex;flex-direction:column;gap:6px;align-items:center}
+.ft .lnks{display:flex;gap:12px}
+.ft button{background:none;border:0;color:#94a3b8;font-size:11px;cursor:pointer;text-decoration:underline}
+#mbg{display:none;position:fixed;inset:0;background:rgba(2,6,23,.8);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:18px;z-index:99}
+#mbx{background:#0f172a;border:1px solid rgba(148,163,184,.22);border-radius:18px;max-width:400px;width:100%;padding:18px;font-size:13px;line-height:1.55;text-align:left}
+#mbx h3{color:#38bdf8;margin-bottom:8px;font-size:15px}
+#mbx button{margin-top:14px;width:100%;padding:9px;border:0;border-radius:10px;background:#1e293b;color:#fff;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="ic"><svg width="46" height="46" viewBox="0 0 192 192"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M126 52v62a20 20 0 1 1-10-17V69l-40 10v45a20 20 0 1 1-10-17V68a6 6 0 0 1 4.5-5.8l48-12A6 6 0 0 1 126 52z" fill="url(#g)"/></svg></div>
+  <h1>M.D. Music</h1>
+  <p class="sub">Install karo, icon tap karo, aur turant music start — 100% independent Android APK, bina kisi external server ya login ke.</p>
+  <div class="pills"><span>Zero Dependency</span><span>On-Device Engine</span><span>Background Play</span><span>LAN Live Share</span><span>Local Offline</span></div>
+  <a id="dlBtn" class="dl" href="https://github.com/MDhanraj-7/mdmusic/releases/latest/download/Mdmusic.apk">Download Mdmusic.apk</a>
+  <div id="verTxt" class="ver">Checking latest version…</div>
+</div>
+<footer class="ft"><div>Crafted by M.D.</div><div class="lnks"><button data-m="p">Privacy Policy</button><button data-m="r">Usage Rules</button><button data-m="i">App Info</button></div></footer>
+<div id="mbg"><div id="mbx"><h3 id="mt"></h3><div id="mb"></div><button id="mc">Close</button></div></div>
+<script>
+fetch("version.json?t="+Date.now()).then(r=>r.json()).then(v=>{
+  if(v.apkUrl)document.getElementById("dlBtn").href=v.apkUrl;
+  document.getElementById("verTxt").textContent="Latest: v"+v.versionName+" • Universal Android APK";
+}).catch(()=>{document.getElementById("verTxt").textContent="Universal Android APK (arm64 + armv7)";});
+var M={
+  p:["Privacy Policy","M.D. Music runs completely on-device. Zero ads, zero analytics, zero login, and no personal data collection."],
+  r:["Usage Rules","Built for personal playback and local Wi-Fi Live Share. Respect creators and local copyright laws."],
+  i:["App Info","M.D. Music • Standalone signed Android APK by M.D. with built-in OTA updates."]
+};
+var bg=document.getElementById("mbg");
+document.querySelectorAll(".ft button").forEach(b=>b.onclick=()=>{var d=M[b.dataset.m];document.getElementById("mt").textContent=d[0];document.getElementById("mb").textContent=d[1];bg.style.display="flex";});
+document.getElementById("mc").onclick=()=>bg.style.display="none";
+bg.onclick=e=>{if(e.target===bg)bg.style.display="none";};
+</script>
+</body>
+</html>
