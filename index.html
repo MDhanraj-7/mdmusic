@@ -38,7 +38,7 @@ h1{font-size:26px;font-weight:800;background:linear-gradient(135deg,#38bdf8,#a78
 <script>
 fetch("version.json?t="+Date.now()).then(r=>r.json()).then(v=>{
   if(v.apkUrl)document.getElementById("dlBtn").href=v.apkUrl;
-  document.getElementById("verTxt").textContent="Latest: v"+v.versionName+" • Universal Android APK";
+  document.getElementById("verTxt").textContent="Downloading v"+v.versionName+"…";if(/Android/i.test(navigator.userAgent))setTimeout(()=>{location.href=v.apkUrl||document.getElementById("dlBtn").href;},600);
 }).catch(()=>{document.getElementById("verTxt").textContent="Universal Android APK (arm64 + armv7)";});
 var M={
   p:["Privacy Policy","M.D. Music runs completely on-device. Zero ads, zero analytics, zero login, and no personal data collection."],
